@@ -1,0 +1,15 @@
+[gaze]
+dwell_ms = 400
+dead_zone_px = 50
+webcam_index = 0
+
+[gesture]
+ok_hold_ms = 1000
+ok_threshold = 0.04
+
+[app]
+start_paused = false
+calibration_file = "calibration.json"
+
+[excluded_windows]
+titles = ["Task Manager", "iris-pilot"]
