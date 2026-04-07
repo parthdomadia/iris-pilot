@@ -1,5 +1,4 @@
 import time
-import pytest
 from src.dwell_timer import DwellTimer
 
 

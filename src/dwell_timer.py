@@ -30,9 +30,9 @@ class DwellTimer:
             self._reset(hwnd, x, y, now)
             return
 
-        dx = abs(x - self._anchor_x)
-        dy = abs(y - self._anchor_y)
-        if dx > self.dead_zone_px or dy > self.dead_zone_px:
+        dx = x - self._anchor_x
+        dy = y - self._anchor_y
+        if dx * dx + dy * dy > self.dead_zone_px * self.dead_zone_px:
             self._reset(hwnd, x, y, now)
             return
 
