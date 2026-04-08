@@ -3,7 +3,7 @@ from unittest.mock import patch, MagicMock
 from src.window_resolver import WindowResolver
 
 
-def test_returns_zero_for_desktop(monkeypatch):
+def test_returns_zero_for_desktop():
     resolver = WindowResolver(excluded_titles=["Task Manager"])
 
     with patch("src.window_resolver.win32gui.WindowFromPoint", return_value=1), \
@@ -12,7 +12,7 @@ def test_returns_zero_for_desktop(monkeypatch):
         assert resolver.resolve(100, 100) == 0
 
 
-def test_returns_zero_for_taskbar(monkeypatch):
+def test_returns_zero_for_taskbar():
     resolver = WindowResolver(excluded_titles=[])
 
     with patch("src.window_resolver.win32gui.WindowFromPoint", return_value=2), \

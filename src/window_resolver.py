@@ -4,7 +4,7 @@ from typing import List
 import win32con
 import win32gui
 
-# Windows desktop window title
+# "" catches taskbar (Shell_TrayWnd) and untitled windows; class-name check would be more precise
 _DESKTOP_TITLES = {"program manager", ""}
 
 
