@@ -1,5 +1,6 @@
 # src/gaze.py
 import json
+import logging
 from pathlib import Path
 from typing import Optional, Any
 
@@ -18,11 +19,17 @@ class GazeEstimator:
             self._load(cal_path)
 
     def _load(self, path: Path) -> None:
-        with open(path) as f:
-            data = json.load(f)
-        src = np.array(data["iris_points"], dtype=np.float32)
-        dst = np.array(data["screen_points"], dtype=np.float32)
-        self._homography, _ = cv2.findHomography(src, dst, cv2.RANSAC)
+        try:
+            with open(path) as f:
+                data = json.load(f)
+            src = np.array(data["iris_points"], dtype=np.float32)
+            dst = np.array(data["screen_points"], dtype=np.float32)
+            h, _ = cv2.findHomography(src, dst, cv2.RANSAC)
+            if h is None:
+                raise ValueError("findHomography returned None — calibration data may be degenerate")
+            self._homography = h
+        except (json.JSONDecodeError, KeyError, ValueError) as exc:
+            logging.warning("GazeEstimator: ignoring bad calibration file %s: %s", path, exc)
 
     def reload(self, calibration_file: str) -> None:
         """Reload calibration from disk (called after calibration wizard)."""
