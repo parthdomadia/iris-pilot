@@ -56,7 +56,7 @@ def test_ok_sign_not_detected_thumb_far():
 
 def test_gesture_detector_toggle_after_hold():
     toggled = []
-    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=toggled.append)
+    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=lambda: toggled.append(1))
     lm = _make_landmarks(_ok_positions())
 
     det.update(lm)
@@ -68,7 +68,7 @@ def test_gesture_detector_toggle_after_hold():
 
 def test_gesture_detector_no_toggle_before_hold():
     toggled = []
-    det = GestureDetector(ok_hold_ms=200, threshold=0.04, on_toggle=toggled.append)
+    det = GestureDetector(ok_hold_ms=200, threshold=0.04, on_toggle=lambda: toggled.append(1))
     lm = _make_landmarks(_ok_positions())
 
     det.update(lm)
@@ -80,7 +80,7 @@ def test_gesture_detector_no_toggle_before_hold():
 
 def test_gesture_detector_toggle_fires_once():
     toggled = []
-    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=toggled.append)
+    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=lambda: toggled.append(1))
     lm = _make_landmarks(_ok_positions())
 
     det.update(lm)
@@ -94,7 +94,7 @@ def test_gesture_detector_toggle_fires_once():
 
 def test_gesture_detector_resets_when_sign_broken():
     toggled = []
-    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=toggled.append)
+    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=lambda: toggled.append(1))
     ok_lm = _make_landmarks(_ok_positions())
     no_lm = _make_landmarks({})  # all defaults — not ok sign
 

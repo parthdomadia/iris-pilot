@@ -46,7 +46,7 @@ class GestureDetector:
         self,
         ok_hold_ms: int = 1000,
         threshold: float = 0.04,
-        on_toggle: Optional[Callable] = None,
+        on_toggle: Optional[Callable[[], None]] = None,
     ) -> None:
         self.ok_hold_ms = ok_hold_ms
         self.threshold = threshold
@@ -73,4 +73,4 @@ class GestureDetector:
         if elapsed_ms >= self.ok_hold_ms and not self._fired:
             self._fired = True
             if self.on_toggle:
-                self.on_toggle(True)
+                self.on_toggle()
