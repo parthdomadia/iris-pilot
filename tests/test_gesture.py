@@ -56,6 +56,7 @@ def test_ok_sign_not_detected_thumb_far():
 
 def test_gesture_detector_toggle_after_hold():
     toggled = []
+    # on_toggle is zero-arg; use lambda wrapper since list.append takes one arg
     det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=lambda: toggled.append(1))
     lm = _make_landmarks(_ok_positions())
 
@@ -105,3 +106,25 @@ def test_gesture_detector_resets_when_sign_broken():
     det.update(ok_lm)   # restarted hold, not enough time
 
     assert toggled == []
+
+
+def test_gesture_detector_retriggers_after_sign_broken_and_reformed():
+    toggled = []
+    det = GestureDetector(ok_hold_ms=100, threshold=0.04, on_toggle=lambda: toggled.append(1))
+    ok_lm = _make_landmarks(_ok_positions())
+    no_lm = _make_landmarks({})  # all defaults — not ok sign
+
+    # First hold — fires
+    det.update(ok_lm)
+    time.sleep(0.12)
+    det.update(ok_lm)
+    assert len(toggled) == 1
+
+    # Break the sign
+    det.update(no_lm)
+
+    # Re-form and hold again — should fire again
+    det.update(ok_lm)
+    time.sleep(0.12)
+    det.update(ok_lm)
+    assert len(toggled) == 2
